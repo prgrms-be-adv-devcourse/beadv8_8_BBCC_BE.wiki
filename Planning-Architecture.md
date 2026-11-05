@@ -115,4 +115,4 @@
 
 검색은 상품 DB를 읽지 않고 상품 · 판매자 이벤트로 색인합니다. 검색 서비스가 멈추면 상품 목록만 503이고, 상품 상세 · 장바구니 · 주문은 각 서비스가 처리합니다.
 
-<sub>원본 `docs/planning/architecture.md` @ `42ff763`</sub>
+<sub>원본 `docs/planning/architecture.md` @ `3fae4b4`</sub>

@@ -115,4 +115,4 @@
 | 5 · 6 · 7 · 10 | 표현 바로잡기 | - | 5~10장 안내, 개발용 토큰 범위(local · test · dev), 이벤트 예시의 ID 표기, ⑦ 카드 지급 결과 위치, 10장 Nginx 문장 |
 | 그림 | 글자만 고침 | 정산 완료됨 → 지급 요청됨, INVENTORY_RESERVATION → INVENTORY_DEDUCTION, 색상 × 소재 × 사이즈 → 옵션 항목 값 조합, SETTLEMENT_TARGET → SETTLEMENT_ITEM, SHIPMENT → DELIVERY | 나머지 그림은 v1.0 그대로 |
 
-<sub>원본 `docs/planning/changelog.md` @ `42ff763`</sub>
+<sub>원본 `docs/planning/changelog.md` @ `3fae4b4`</sub>
