@@ -58,6 +58,8 @@
 | DELETE | `/api/v1/children/{childId}` | 자녀 삭제(논리 삭제) | 🔒 |
 | GET | `/api/v1/children/{childId}/growth-records` | 성장 이력 조회 | 🔒 |
 | GET | `/api/v1/child/profile` | 자녀 계정이 자기 프로필 조회 | 🔒 |
+| GET | `/api/v1/child/onboarding` | 첫 로그인 안내 확인 여부 조회 (`noticeConfirmed`) | 🔒 |
+| POST | `/api/v1/child/onboarding/notice` | 첫 로그인 안내 확인 (204) | 🔒 |
 
 ## 판매자
 
@@ -226,4 +228,4 @@
 | GET | `/api/v1/notifications/unread-count` | 안 읽은 내 알림 개수 `{ count }` | 🔒 |
 | PATCH | `/api/v1/notifications/{notificationId}/read` | 읽음 처리(204, 다시 해도 204). 없거나 남의 알림은 404 | 🔒 |
 
-<sub>원본 `docs/api/README.md` @ `a6e31d7`</sub>
+<sub>원본 `docs/api/README.md` @ `5ef5f73`</sub>
