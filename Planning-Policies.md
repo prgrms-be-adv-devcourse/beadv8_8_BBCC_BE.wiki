@@ -41,4 +41,4 @@
 
 > 최종: 판매자가 발송 전에 자기 몫을 취소하면 그 판매자 배송과 주문상품이 취소되고, 마지막 몫이면 주문도 취소됩니다(사유 `OUT_OF_STOCK` · `WRONG_PRODUCT_INFO` · `OTHER`). 발송한 배송은 택배 조회로 자동 배송 완료될 수 있습니다.
 
-<sub>원본 `docs/planning/policies.md` @ `5ef5f73`</sub>
+<sub>원본 `docs/planning/policies.md` @ `30389db`</sub>
