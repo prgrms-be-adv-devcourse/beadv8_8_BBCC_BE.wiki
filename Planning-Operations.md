@@ -50,4 +50,4 @@
 - **로컬**: 로컬 compose에도 Prometheus · Grafana가 있어 bootRun 앱 메트릭을 `env=local`로 봅니다 (대시보드는 운영과 같은 파일).
 - **아직 볼 수 없는 것**: 로컬 앱 로그(텍스트 콘솔이라 Loki로 가지 않음), 스케줄러 · 비동기 작업의 traceId(요청이 아닌 작업에는 아직 없음), 14일보다 오래된 로그 · 15일보다 오래된 메트릭.
 
-<sub>원본 `docs/planning/operations.md` @ `daad52b`</sub>
+<sub>원본 `docs/planning/operations.md` @ `d8a6949`</sub>
