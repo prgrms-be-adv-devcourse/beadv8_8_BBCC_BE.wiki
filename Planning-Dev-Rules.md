@@ -146,4 +146,4 @@
 - **테스트**: `test` 하위 패키지는 `src`의 도메인 단위를 따름 (안쪽 구조는 자유) · PR에는 담당 도메인의 단위 테스트와 기능 테스트를 반드시 포함 · 테스트 작성과 검수는 나눠서 · 테스트 데이터는 7.1 기준
 - **Git**: PR 전에 `develop` 최신 변경을 pull해 반영 · `main` 직접 push 금지 · `develop` 직접 push는 잠금 전까지 PO만 (10/12 논의 후 잠금)
 
-<sub>원본 `docs/planning/dev-rules.md` @ `1dc72dd`</sub>
+<sub>원본 `docs/planning/dev-rules.md` @ `23359ae`</sub>
