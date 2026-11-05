@@ -16,6 +16,7 @@
 | | `order-item.cancelled` | 주문 ID | | payment, product |
 | | `order-item.purchase-confirmed` | 주문 ID | | community, recommend, settlement |
 | | `cart.item-added` | 회원 ID | | recommend |
+| | `wish.sent` | 자녀 ID | | notification |
 | `kidly.payment.events` | `payment.completed` · `payment.failed` | 주문 ID | payment | order |
 | | `payment.refunded` | 주문 ID | | notification |
 | | `payment.payout-completed` · `payment.payout-failed` | 정산서 ID | | settlement, notification(payout-completed) |
@@ -38,4 +39,4 @@
 - 수신 도메인 `notification`은 위 이벤트로 정지 사유 · 거절 사유 메일을 보낸다.
 - 기존 회원 이메일은 Kafka에 보관된 `member.registered`를 알림 도메인이 재소비해 채운다. `member.registered` 데이터(`memberId`, `email`)는 유지하며 `resent` 추가나 회원 도메인의 재발행은 하지 않는다.
 
-<sub>원본 `docs/kafka/topics.md` @ `23359ae`</sub>
+<sub>원본 `docs/kafka/topics.md` @ `a6e31d7`</sub>
