@@ -1,7 +1,7 @@
 | 토픽 | `eventType` | 키 | 보내는 도메인 | 받는 도메인 |
 |---|---|---|---|---|
 | `kidly.member.events` | `member.registered` | 회원 ID | member | notification, payment |
-| | `member.suspended` | 회원 ID | | notification |
+| | `member.suspended` | 회원 ID | | childprofile, notification |
 | | `member.changed` | 회원 ID | | seller |
 | | `member.withdrawn` | 회원 ID | | auth, childprofile, member(배송지), payment |
 | `kidly.seller.events` | `seller.changed` | 판매자 ID | seller | member, order, product, recommend, search |
@@ -38,4 +38,4 @@
 - 수신 도메인 `notification`은 위 이벤트로 정지 사유 · 거절 사유 메일을 보낸다.
 - 기존 회원 이메일은 Kafka에 보관된 `member.registered`를 알림 도메인이 재소비해 채운다. `member.registered` 데이터(`memberId`, `email`)는 유지하며 `resent` 추가나 회원 도메인의 재발행은 하지 않는다.
 
-<sub>원본 `docs/kafka/topics.md` @ `d8a6949`</sub>
+<sub>원본 `docs/kafka/topics.md` @ `1dc72dd`</sub>
