@@ -47,4 +47,4 @@
 - 떼어 낸 서비스의 Kafka 접속 방법을 인프라 담당과 정합니다. 지금은 같은 compose 안에서 `kafka:9092`로만 접속할 수 있습니다.
 - 토픽, 키, 메시지 모양, 그룹 이름은 바꾸지 않습니다.
 
-<sub>원본 `docs/kafka/migration.md` @ `82a55c6`</sub>
+<sub>원본 `docs/kafka/migration.md` @ `e118524`</sub>

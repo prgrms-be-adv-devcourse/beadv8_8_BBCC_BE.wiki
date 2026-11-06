@@ -47,4 +47,4 @@
 - 수신 도메인 `notification`은 환불 완료 메일을 `memberId`에게 보내고, `memberId`가 `null`인 예전 메시지는 받는 사람을 알 수 없어 보내지 않는다. 정산금 지급 메일은 판매자에게 보내되 0원 정산은 입금이 없어 보내지 않고, `eventId` 대신 `settlementId`로 한 통만 만든다.
 - `member.registered` (`MemberRegisteredEvent`): `memberId`, `email`, `resent`. 기존 회원 이메일은 관리자 `POST /api/v1/admin/members/registered-events`로 채운다. 회원 서비스가 이메일이 있는 회원(탈퇴 회원 제외)마다 `resent=true`인 `member.registered`를 새 `eventId`로 다시 보낸다(토픽 보존 기간이 지나 재소비로는 채울 수 없다). `resent`를 더하기 전의 메시지에는 없어 `null`로 읽히고 새 가입으로 본다. 수신 도메인 `notification`은 `resent`면 이메일 복사본만 저장하고 환영 메일 · 알림함은 만들지 않는다. `payment`는 지갑이 이미 있으면 새로 만들지 않아 그대로다.
 
-<sub>원본 `docs/kafka/topics.md` @ `82a55c6`</sub>
+<sub>원본 `docs/kafka/topics.md` @ `e118524`</sub>
