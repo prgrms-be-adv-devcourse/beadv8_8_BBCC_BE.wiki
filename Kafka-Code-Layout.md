@@ -97,4 +97,4 @@ ConcurrentKafkaListenerContainerFactory<String, String> paymentKafkaListenerCont
 - 모든 도메인이 똑같이 맞춰야 하는 것은 DLT 목적지 함수(이름 규칙과 파티션 `-1`)입니다. 목적지를 넘기지 않으면 기본 목적지 `{토픽}-dlt`로 보내는데, 이 토픽은 없고 자동 생성도 꺼져 있습니다. 그러면 DLT 전송이 `max.block.ms`(60초) 동안 기다리다 실패하고, 같은 메시지를 다시 처리하고 다시 DLT로 보내려는 일이 반복되며 그 파티션의 뒤 메시지가 모두 멈춥니다.
 - 재시도 횟수와 간격은 도메인이 정합니다(4절).
 
-<sub>원본 `docs/kafka/code-layout.md` @ `4088374`</sub>
+<sub>원본 `docs/kafka/code-layout.md` @ `0c45457`</sub>

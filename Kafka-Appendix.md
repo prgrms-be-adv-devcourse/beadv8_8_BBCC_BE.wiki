@@ -11,4 +11,4 @@
 | DLT 목적지 | DLT 전송기의 기본 목적지(`{토픽}-dlt`)를 쓰지 않고 `{토픽}.{받는도메인}.dlt`, 파티션 `-1`로 지정합니다 |
 | 전송 실패 로그 | 앱은 Boot 기본 템플릿의 실패를 토픽 · 키 · `eventType` · `eventId`로 남기고 본문은 빼며, 직접 만든 템플릿은 기본 실패 로그를 끄고 실패를 직접 남깁니다 |
 
-<sub>원본 `docs/kafka/appendix.md` @ `4088374`</sub>
+<sub>원본 `docs/kafka/appendix.md` @ `0c45457`</sub>
