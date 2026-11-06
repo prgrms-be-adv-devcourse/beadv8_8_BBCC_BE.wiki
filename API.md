@@ -273,4 +273,4 @@
 
 알림함 알림은 만든 지 90일이 지나면 읽음 여부와 상관없이 지워진다(매일 04:00 KST).
 
-<sub>원본 `docs/api/README.md` @ `e118524`</sub>
+<sub>원본 `docs/api/README.md` @ `531f13f`</sub>
