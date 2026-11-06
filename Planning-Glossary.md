@@ -67,4 +67,4 @@
 | 찜 | favorite | 회원이 관심 상품을 표시해 둔 것. 회원 × 상품마다 1개 (조르기와 다름) |
 | 표시 상태 | displayStatus | ON_SALE(판매 중) · SOLD_OUT(품절) · SALE_ENDED(판매 종료). 커뮤니티 화면용 |
 
-<sub>원본 `docs/planning/glossary.md` @ `5881c5a`</sub>
+<sub>원본 `docs/planning/glossary.md` @ `5dba9b2`</sub>
