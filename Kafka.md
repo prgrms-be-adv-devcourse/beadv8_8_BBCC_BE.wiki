@@ -17,4 +17,4 @@
 - [6. 미정](Kafka-Open-Questions) · 아직 정하지 않은 것
 - [부록. 팀 합의 후 반영한 것](Kafka-Appendix) · 논의 끝에 규칙에 더한 것
 
-<sub>원본 `docs/kafka/README.md` @ `374b0ca`</sub>
+<sub>원본 `docs/kafka/README.md` @ `11729e3`</sub>
