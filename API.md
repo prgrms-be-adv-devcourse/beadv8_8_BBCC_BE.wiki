@@ -281,4 +281,4 @@
 알림함 알림은 만든 지 90일이 지나면 읽음 여부와 상관없이 지워진다(매일 04:00 KST).
 알림은 받는 사람을 로그인 주체(회원 · 자녀 계정)의 종류와 ID로 저장한다. `/api/v1/notifications`는 회원 토큰, `/api/v1/child/notifications`는 자녀 토큰으로만 부를 수 있고, 같은 숫자 ID라도 다른 주체의 알림은 보이지 않는다. 자녀 알림함에는 조르기 거절(`WISH_REJECTED`, `linkPath` `/child/wishes/{wishRequestId}`)이 들어오며, 자녀 계정을 지우면 그 계정의 알림도 지워진다.
 
-<sub>원본 `docs/api/README.md` @ `17153ec`</sub>
+<sub>원본 `docs/api/README.md` @ `5f491fe`</sub>
