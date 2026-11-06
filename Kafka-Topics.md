@@ -15,7 +15,7 @@
 | | `order.paid` | 주문 ID | | notification |
 | | `order.cancelled` | 주문 ID | | notification, payment, product |
 | | `order-item.cancelled` | 주문 ID | | notification, payment, product |
-| | `order-item.purchase-confirmed`(data에 확정 방식 `confirmType` DIRECT · AUTO, #901) | 주문 ID | | community, recommend, settlement |
+| | `order-item.purchase-confirmed`(data에 확정 방식 `confirmType` DIRECT · AUTO, #901) | 주문 ID | | community, notification, recommend, settlement |
 | | `delivery.shipped` | 주문 ID | | notification |
 | | `delivery.delivered` | 주문 ID | | notification |
 | | `cart.item-added` | 회원 ID | | recommend |
@@ -45,4 +45,4 @@
 - 수신 도메인 `notification`은 환불 완료 메일을 `memberId`에게 보내고, `memberId`가 `null`인 예전 메시지는 받는 사람을 알 수 없어 보내지 않는다. 정산금 지급 메일은 판매자에게 보내되 0원 정산은 입금이 없어 보내지 않고, `eventId` 대신 `settlementId`로 한 통만 만든다.
 - 기존 회원 이메일은 Kafka에 보관된 `member.registered`를 알림 도메인이 재소비해 채운다. `member.registered` 데이터(`memberId`, `email`)는 유지하며 `resent` 추가나 회원 도메인의 재발행은 하지 않는다.
 
-<sub>원본 `docs/kafka/topics.md` @ `11729e3`</sub>
+<sub>원본 `docs/kafka/topics.md` @ `2bbd56d`</sub>
