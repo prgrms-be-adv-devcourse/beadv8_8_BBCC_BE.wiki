@@ -51,4 +51,4 @@
 - `product.changed` (`ProductChangedEvent`)의 `stoppedByAdmin`: 관리자가 운영 정책에 따라 판매를 중지한 상품이면 `true`. 판매자가 스스로 중지한 상품은 `false`이고, 이 칸을 더하기 전의 메시지도 `false`로 읽힌다. 판매자가 이미 중지한 상품을 관리자가 중지하면 판매 상태가 그대로라 이벤트가 나가지 않는다.
 - 수신 도메인 `notification`은 `product.changed`로 상품 이름 복사본에 판매 상태와 재고 있는 옵션을 저장하고, 복사본보다 늦은 변경에서 판매 중이던 상품을 관리자가 중지하면 판매자에게 메일 · 알림함을, 재고가 있던 옵션이 새로 품절되면 알림함만 남긴다. 처음 받은 상품은 알리지 않는다.
 
-<sub>원본 `docs/kafka/topics.md` @ `070376b`</sub>
+<sub>원본 `docs/kafka/topics.md` @ `b54085e`</sub>
