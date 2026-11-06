@@ -3,7 +3,7 @@
 | `kidly.member.events` | `member.registered` | 회원 ID | member | notification, payment |
 | | `member.suspended` | 회원 ID | | childprofile, notification |
 | | `member.changed` | 회원 ID | | seller |
-| | `member.withdrawn` | 회원 ID | | auth, childprofile, member(배송지), payment |
+| | `member.withdrawn` | 회원 ID | | auth, childprofile, member(배송지), payment, recommend |
 | `kidly.seller.events` | `seller.changed` | 판매자 ID | seller | member, notification, order, product, recommend, search |
 | | `seller.application-rejected` | 신청 ID | | notification |
 | `kidly.childprofile.events` | `child.changed` | 자녀 ID | childprofile | auth, order, recommend |
@@ -20,6 +20,7 @@
 | | `delivery.shipped` | 주문 ID | | notification |
 | | `delivery.delivered` | 주문 ID | | notification |
 | | `cart.item-added` | 회원 ID | | recommend |
+| | `cart.item-removed` | 회원 ID | | recommend |
 | | `wish.sent` | 자녀 ID | | notification |
 | `kidly.payment.events` | `payment.completed` · `payment.failed` | 주문 ID | payment | order |
 | | `payment.refunded` | 주문 ID | | notification |
@@ -29,7 +30,7 @@
 
 - 순서는 **같은 토픽 + 같은 키** 안에서만 보장됩니다. 한 주문의 이벤트(생성 → 결제 요청 → 취소 → 구매확정)는 모두 `kidly.order.events`에 주문 ID 키로 들어가므로 순서가 지켜집니다.
 - member는 `seller.changed`를 회원 서비스에서 Kafka로 받습니다. 토큰 무효화는 auth가 `auth.tokens-revoked`를 보내고 Gateway가 받아 처리합니다.
-- 받는 도메인은 11-04 코드의 `@KafkaListener` 기준입니다. 그 밖의 주문 이벤트(장바구니 빼기, 위시 관련)는 Kafka로 받는 도메인이 없어 표에 넣지 않았습니다.
+- 받는 도메인은 11-04 코드의 `@KafkaListener` 기준입니다. 그 밖의 주문 이벤트(위시 관련)는 Kafka로 받는 도메인이 없어 표에 넣지 않았습니다.
 - 새 이벤트를 만들거나 토픽, 키, 메시지 형식을 바꾸려면 팀에 먼저 묻습니다. 결정되면 이 표에 추가합니다.
 
 ---
@@ -46,4 +47,4 @@
 - 수신 도메인 `notification`은 환불 완료 메일을 `memberId`에게 보내고, `memberId`가 `null`인 예전 메시지는 받는 사람을 알 수 없어 보내지 않는다. 정산금 지급 메일은 판매자에게 보내되 0원 정산은 입금이 없어 보내지 않고, `eventId` 대신 `settlementId`로 한 통만 만든다.
 - 기존 회원 이메일은 Kafka에 보관된 `member.registered`를 알림 도메인이 재소비해 채운다. `member.registered` 데이터(`memberId`, `email`)는 유지하며 `resent` 추가나 회원 도메인의 재발행은 하지 않는다.
 
-<sub>원본 `docs/kafka/topics.md` @ `78b995d`</sub>
+<sub>원본 `docs/kafka/topics.md` @ `db1de67`</sub>
