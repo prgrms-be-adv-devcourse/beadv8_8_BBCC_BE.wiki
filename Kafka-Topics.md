@@ -19,8 +19,9 @@
 | | `order-item.purchase-confirmed`(data에 확정 방식 `confirmType` DIRECT · AUTO, #901) | 주문 ID | | community, notification, recommend, settlement |
 | | `delivery.shipped` | 주문 ID | | notification |
 | | `delivery.delivered` | 주문 ID | | notification |
-| | `cart.item-added` | 회원 ID | | recommend |
-| | `cart.item-removed` | 회원 ID | | recommend |
+| | `cart.item-added`(#998 추가 칸 `ownerType` · `ownerId`: 장바구니 주인 MEMBER · CHILD, 키 = 결제 회원(보호자) ID) | 회원 ID | | recommend |
+| | `cart.item-removed`(사용자가 뺄 때만, #709. #998 추가 칸 `ownerType` · `ownerId`) | 회원 ID | | recommend |
+| | `cart.item-purchased`(결제완료로 산 칸 정리, #998: `cartItemId` · `ownerType` · `ownerId` · `memberId`(줄의 결제 회원, 실제 결제자와 다를 수 있음) · `optionId` · `childId` · `quantity`(이번에 산 수량. 칸에서 그만큼 빠지고 0이 되면 칸이 지워진다) · `orderId` · `orderItemId` · `reservationId`(예약 칸이었으면)) | 회원 ID | | (아직 없음. #999 뒤 order) |
 | | `wish.sent` | 자녀 ID | | notification |
 | | `wish.cancelled`(보낸 사람이 처리 전에 철회, #968) | 자녀 ID | | (아직 없음) |
 | | `wish.rejected` | 자녀 ID | | notification |
@@ -53,4 +54,4 @@
 - 수신 도메인 `notification`은 `product.changed`로 상품 이름 복사본에 판매 상태와 재고 있는 옵션을 저장하고, 복사본보다 늦은 변경에서 판매 중이던 상품을 관리자가 중지하면 판매자에게 메일 · 알림함을, 재고가 있던 옵션이 새로 품절되면 알림함만 남긴다. 처음 받은 상품은 알리지 않는다.
 - `member.withdrawn` (`MemberWithdrawnEvent`): `memberId`. 수신 도메인 `notification`은 그 회원의 알림함 알림 · 이메일 복사본 · 푸시 FID를 지우고, 이메일 발송 기록은 상태 · 시각 · 유형만 남기고 받는 주소를 비운다. 아직 보내지 않은 메일은 보내지 않는다. 같은 메시지를 다시 받아도 결과가 같다.
 
-<sub>원본 `docs/kafka/topics.md` @ `e64f1aa`</sub>
+<sub>원본 `docs/kafka/topics.md` @ `28f884b`</sub>
