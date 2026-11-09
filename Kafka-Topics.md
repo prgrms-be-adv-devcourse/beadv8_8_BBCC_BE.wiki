@@ -3,7 +3,7 @@
 | `kidly.member.events` | `member.registered` | 회원 ID | member | notification, payment |
 | | `member.suspended` | 회원 ID | | childprofile, notification |
 | | `member.changed` | 회원 ID | | seller |
-| | `member.withdrawn` | 회원 ID | | auth, childprofile, community(찜 정리 · 리뷰 닉네임 지움(탈퇴 표시)), member(배송지), notification, payment, recommend |
+| | `member.withdrawn` | 회원 ID | | auth, childprofile, community(찜 정리 · 리뷰 닉네임 지움(탈퇴 표시)), member(배송지), notification, order(#1001: 결제대기 주문 취소 · 회원 장바구니 정리), payment, recommend |
 | `kidly.seller.events` | `seller.changed` | 판매자 ID | seller | member, notification, order, product, recommend, search |
 | | `seller.application-rejected` | 신청 ID | | notification |
 | `kidly.childprofile.events` | `child.changed` | 자녀 ID | childprofile | auth, order, recommend |
@@ -58,4 +58,4 @@
 - 수신 도메인 `notification`은 `product.changed`로 상품 이름 복사본에 판매 상태와 재고 있는 옵션을 저장하고, 복사본보다 늦은 변경에서 판매 중이던 상품을 관리자가 중지하면 판매자에게 메일 · 알림함을, 재고가 있던 옵션이 새로 품절되면 알림함만 남긴다. 처음 받은 상품은 알리지 않는다.
 - `member.withdrawn` (`MemberWithdrawnEvent`): `memberId`. 수신 도메인 `notification`은 그 회원의 알림함 알림 · 이메일 복사본 · 푸시 FID를 지우고, 이메일 발송 기록은 상태 · 시각 · 유형만 남기고 받는 주소를 비운다. 아직 보내지 않은 메일은 보내지 않는다. 같은 메시지를 다시 받아도 결과가 같다.
 
-<sub>원본 `docs/kafka/topics.md` @ `0b34576`</sub>
+<sub>원본 `docs/kafka/topics.md` @ `21444e2`</sub>
