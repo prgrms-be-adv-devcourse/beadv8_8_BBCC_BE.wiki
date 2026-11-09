@@ -42,4 +42,4 @@
 | community `review` · `review_stats` | 리뷰: order_item_id · member_id · product_id · rating · content · nickname · 작성 · 수정 시각 / 집계: product_id · review_count · rating_sum | order_item_id 유일, 별점 1~5 CHECK |
 | community 찜 · 찜 집계 | member_id · product_id · 찜한 시각 / product_id · favorite_count | (member_id, product_id) 유일, 진행 중(#662) |
 
-<sub>원본 `docs/planning/environment.md` @ `2d08e70`</sub>
+<sub>원본 `docs/planning/environment.md` @ `8515642`</sub>
