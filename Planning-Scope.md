@@ -150,4 +150,4 @@
 | 10/20 ~ 10/21 | 리팩터링, 문서, 발표 준비 | 발표 자료 |
 | 10/22 | 세미 프로젝트 발표 | - |
 
-<sub>원본 `docs/planning/scope.md` @ `fc6ed62`</sub>
+<sub>원본 `docs/planning/scope.md` @ `2989f0c`</sub>
