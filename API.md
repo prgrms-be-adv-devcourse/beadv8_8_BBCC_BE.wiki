@@ -40,7 +40,7 @@
 |---|---|---|---|
 | GET | `/api/v1/members/me` | 내 정보 조회 | 🔒 |
 | PATCH | `/api/v1/members/me` | 내 정보 수정(닉네임) | 🔒 |
-| DELETE | `/api/v1/members/me` | 탈퇴. 신청하면 바로 탈퇴한다 | 🔒 |
+| DELETE | `/api/v1/members/me` | 탈퇴. 판매자에게 남은 주문·정산이 있으면 409, 확인할 수 없으면 503 | 🔒 |
 | GET | `/api/v1/members/me/addresses` | 배송지 목록 | 🔒 |
 | POST | `/api/v1/members/me/addresses` | 배송지 등록 | 🔒 |
 | PATCH | `/api/v1/members/me/addresses/{addressId}` | 배송지 수정 | 🔒 |
@@ -366,4 +366,4 @@
 푸시로 보내는 알림은 회원이 사이트를 떠난 뒤 일어나는 일이다: 주문 확인(`ORDER_PAID`), 구매자가 하지 않은 주문 취소(`ORDER_CANCELLED` · `ORDER_ITEM_CANCELLED`), 배송 출발 · 완료(`DELIVERY_SHIPPED` · `DELIVERY_DELIVERED`), 판매자 새 주문(`SELLER_ORDER_PAID`). 제목 · 본문은 알림함 알림과 같고, 누르면 알림함 `linkPath`(없으면 사이트 첫 화면)를 연다. 자녀 계정에는 보내지 않는다.
 회원 한 명의 FID는 10개까지 두고(넘으면 마지막 등록이 오래된 것부터 지운다), 270일 동안 다시 등록되지 않은 FID와 FCM이 무효라고 답한 FID는 지운다(매일 04:10 KST). 탈퇴하면 그 회원의 FID를 모두 지운다.
 
-<sub>원본 `docs/api/README.md` @ `423768d`</sub>
+<sub>원본 `docs/api/README.md` @ `ff5510e`</sub>
