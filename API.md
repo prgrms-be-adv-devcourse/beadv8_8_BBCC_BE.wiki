@@ -98,7 +98,7 @@
 | GET | `/api/v1/categories` | 카테고리 트리. 선택 파라미터 `gender`(`MALE` · `FEMALE`, 고른 자녀의 성별): `MALE`이면 여아에게만 보여 줄 카테고리(원피스 · 치마 등)와 그 아래 카테고리를 빼고, `FEMALE`이거나 없으면 모두 준다. 그 밖의 값은 400 | 🌐 |
 | GET | `/api/v1/categories/{categoryId}/attributes` | 상품 등록 때 입력할 항목(옵션 항목 · 정보 항목 · 필수 실측) | 🌐 |
 | POST | `/api/v1/seller/products` | 상품 등록(판매대기로 생김. 카테고리 · 정보 항목 · 옵션 · 가격 · 실측 · 이미지) | 🏪 |
-| GET | `/api/v1/seller/products` | 내 상품 목록 | 🏪 |
+| GET | `/api/v1/seller/products` | 내 상품 목록. 쿼리 `status`(선택, 판매 상태 하나만 봄. 잘못된 값은 400)와 `lowStock`(선택, 기본 `false`. `true`면 판매중 옵션 가운데 판매 가능 수량이 5 이하인 옵션이 있는 상품만 봄)는 서로 독립이고 함께 주면 둘 다 만족하는 상품만 온다. 한 줄에 `soldOutOptionCount`(판매중 옵션 중 수량 0) · `lowStockOptionCount`(판매중 옵션 중 수량 1 ~ 5)가 있다. 전체 건수도 같은 조건으로 센다 | 🏪 |
 | GET | `/api/v1/seller/products/{productId}` | 내 상품 상세 | 🏪 |
 | PUT | `/api/v1/seller/products/{productId}` | 상품 수정(version 확인. 옵션 · 가격 · 실측 교체는 판매대기 상품만) | 🏪 |
 | PUT | `/api/v1/seller/products/{productId}/sale-status` | 판매 시작 · 중지(`ON_SALE` · `STOPPED`) | 🏪 |
@@ -382,4 +382,4 @@
 푸시로 보내는 알림은 회원이 사이트를 떠난 뒤 일어나는 일이다: 주문 확인(`ORDER_PAID`), 구매자가 하지 않은 주문 취소(`ORDER_CANCELLED` · `ORDER_ITEM_CANCELLED`), 배송 출발 · 완료(`DELIVERY_SHIPPED` · `DELIVERY_DELIVERED`), 판매자 새 주문(`SELLER_ORDER_PAID`). 제목 · 본문은 알림함 알림과 같고, 누르면 알림함 `linkPath`(없으면 사이트 첫 화면)를 연다. 자녀 계정에는 보내지 않는다.
 회원 한 명의 FID는 10개까지 두고(넘으면 마지막 등록이 오래된 것부터 지운다), 270일 동안 다시 등록되지 않은 FID와 FCM이 무효라고 답한 FID는 지운다(매일 04:10 KST). 탈퇴하면 그 회원의 FID를 모두 지운다.
 
-<sub>원본 `docs/api/README.md` @ `d04f235`</sub>
+<sub>원본 `docs/api/README.md` @ `f443f88`</sub>
