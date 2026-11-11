@@ -15,8 +15,8 @@
 | `kidly.order.events` | `order.created` | 주문 ID | order | product |
 | | `order.payment-requested` | 주문 ID | | payment |
 | | `order.paid` | 주문 ID | | notification |
-| | `order.cancelled` | 주문 ID | | notification, payment, product |
-| | `order-item.cancelled` | 주문 ID | | notification, payment, product |
+| | `order.cancelled`(data `reason`: OUT_OF_STOCK · PAYMENT_FAILED · PAYMENT_EXPIRED · BUYER_CANCELLED, #1121 추가 값 SELLER_UNAVAILABLE = 판매자가 판매할 수 없게 돼 결제 전 주문 전체 취소. 결제 뒤 판매자 몫 취소로 주문 전체가 취소될 때는 `order.cancelled`를 보내지 않는다) | 주문 ID | | notification, payment, product |
+| | `order-item.cancelled`(data `reason`: 판매자 취소 OUT_OF_STOCK · WRONG_PRODUCT_INFO · OTHER, #1121 추가 값 SELLER_UNAVAILABLE = 판매자가 판매할 수 없게 돼 시스템이 배송 전 몫 취소) | 주문 ID | | notification, payment, product |
 | | `order-item.purchase-confirmed`(data에 확정 방식 `confirmType` DIRECT · AUTO, #901) | 주문 ID | | community, notification, recommend, settlement |
 | | `delivery.shipped` | 주문 ID | | notification |
 | | `delivery.delivered`(#1061 추가 칸 `autoConfirmAt`: 자동 구매확정 예정 시각 = 주문상품 배송 완료 시각 + 자동 구매확정 기간(주문의 자동 확정과 같은 기준), `items`: 그 배송(판매자 몫)의 주문상품 `orderItemId` · `productId` · `quantity`(취소 제외). 없는 예전 메시지는 null) | 주문 ID | | notification |
@@ -62,4 +62,4 @@
 - 수신 도메인 `notification`은 `product.changed`로 상품 이름 복사본에 판매 상태와 재고 있는 옵션을 저장하고, 복사본보다 늦은 변경에서 판매 중이던 상품을 관리자가 중지하면 판매자에게 메일 · 알림함을, 재고가 있던 옵션이 새로 품절되면 알림함만 남긴다. 처음 받은 상품은 알리지 않는다.
 - `member.withdrawn` (`MemberWithdrawnEvent`): `memberId`. 수신 도메인 `notification`은 그 회원의 알림함 알림 · 이메일 복사본 · 푸시 FID를 지우고, 이메일 발송 기록은 상태 · 시각 · 유형만 남기고 받는 주소를 비운다. 아직 보내지 않은 메일은 보내지 않는다. 같은 메시지를 다시 받아도 결과가 같다.
 
-<sub>원본 `docs/kafka/topics.md` @ `b950e65`</sub>
+<sub>원본 `docs/kafka/topics.md` @ `dce8514`</sub>
