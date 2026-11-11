@@ -45,4 +45,4 @@
 | community `dead_letter` | DLT 토픽 · 파티션 · 오프셋 · 원래 토픽 · 키 · eventType · eventId · 본문 · 실패 종류 · 상태(OPEN · REPROCESSED) · 재처리 횟수. 받지 못한 이벤트 보관(#741) | (dlt_topic, dlt_partition, dlt_offset) 유일 |
 | community 찜 · 찜 집계 | member_id · product_id · 찜한 시각 / product_id · favorite_count | (member_id, product_id) 유일 |
 
-<sub>원본 `docs/planning/environment.md` @ `0cf9741`</sub>
+<sub>원본 `docs/planning/environment.md` @ `09305e5`</sub>

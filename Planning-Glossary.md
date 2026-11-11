@@ -74,4 +74,4 @@
 | 검사 상태 | moderationStatus | PENDING(검사 대기 · 공개) · PASSED(통과 · 공개) · HIDDEN(검사에서 숨김, 관리자 판단 대기) · CONFIRMED_HIDDEN(관리자 숨김 확정) · RESTORED(관리자 다시 공개) |
 | 노출 | visibility | 리뷰 목록 항목의 PUBLIC(공개) · UNDER_REVIEW(숨겨짐: 검사 숨김 · 숨김 확정, 작성자의 내 리뷰에만 보임) |
 
-<sub>원본 `docs/planning/glossary.md` @ `0cf9741`</sub>
+<sub>원본 `docs/planning/glossary.md` @ `09305e5`</sub>
