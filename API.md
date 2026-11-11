@@ -129,8 +129,8 @@
 
 | 메서드 | 경로 | 설명 | 권한 |
 |---|---|---|---|
-| GET | `/api/v1/products` | 상품 목록 · 검색(카테고리 · 키워드 · 항목 값 · 정렬 `NEWEST` · `PRICE_ASC` · `PRICE_DESC` · `RELEVANCE`). 검색어가 있으면 정렬과 관계없이 의미 검색(OpenAI 임베딩 · kNN)으로 뜻이 가까운 상품을 더한다. 관련도순은 검색어가 있는 상품을 먼저 보이고, 검색어가 없으면 최신순과 같다. 검색 서비스가 Elasticsearch에서 읽음 | 🌐 |
-| POST | `/api/v1/search/clicks` | 검색 결과 클릭 기록(본문 `keyword` · `productId` · `rank`(보여 준 목록에서의 위치, 1부터) · `sort`(목록 정렬, 없으면 `NEWEST`)). 저장하지 않고 `search.result-clicked` 이벤트로 보낸다. 응답 204 | 🔒 |
+| GET | `/api/v1/products` | 상품 목록 · 검색(카테고리 · 키워드 · 항목 값 · 정렬 `NEWEST` · `PRICE_ASC` · `PRICE_DESC` · `RELEVANCE`). 쿼리 `childId`(선택, 보호자가 고른 자녀 프로필 ID)는 결과를 바꾸지 않고 `search.performed`에만 담긴다(회원의 자녀인지는 받는 쪽이 확인). 검색어가 있으면 정렬과 관계없이 의미 검색(OpenAI 임베딩 · kNN)으로 뜻이 가까운 상품을 더한다. 관련도순은 검색어가 있는 상품을 먼저 보이고, 검색어가 없으면 최신순과 같다. 검색 서비스가 Elasticsearch에서 읽음 | 🌐 |
+| POST | `/api/v1/search/clicks` | 검색 결과 클릭 기록(본문 `keyword` · `productId` · `rank`(보여 준 목록에서의 위치, 1부터) · `sort`(목록 정렬, 없으면 `NEWEST`) · `childId`(선택, 고른 자녀 프로필 ID)). 저장하지 않고 `search.result-clicked` 이벤트로 보낸다. 응답 204 | 🔒 |
 
 ## 추천
 
@@ -367,4 +367,4 @@
 푸시로 보내는 알림은 회원이 사이트를 떠난 뒤 일어나는 일이다: 주문 확인(`ORDER_PAID`), 구매자가 하지 않은 주문 취소(`ORDER_CANCELLED` · `ORDER_ITEM_CANCELLED`), 배송 출발 · 완료(`DELIVERY_SHIPPED` · `DELIVERY_DELIVERED`), 판매자 새 주문(`SELLER_ORDER_PAID`). 제목 · 본문은 알림함 알림과 같고, 누르면 알림함 `linkPath`(없으면 사이트 첫 화면)를 연다. 자녀 계정에는 보내지 않는다.
 회원 한 명의 FID는 10개까지 두고(넘으면 마지막 등록이 오래된 것부터 지운다), 270일 동안 다시 등록되지 않은 FID와 FCM이 무효라고 답한 FID는 지운다(매일 04:10 KST). 탈퇴하면 그 회원의 FID를 모두 지운다.
 
-<sub>원본 `docs/api/README.md` @ `b566643`</sub>
+<sub>원본 `docs/api/README.md` @ `2420728`</sub>
