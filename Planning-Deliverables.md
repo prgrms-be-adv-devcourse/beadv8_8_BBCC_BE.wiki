@@ -121,7 +121,7 @@ v2.0: 이벤트는 모두 Kafka로 갑니다. 토픽은 `kidly.{보내는 도메
 |---|---|
 | 보내는 이벤트 | `settlement.payout-requested` (⑦) |
 | 받는 이벤트 | `order-item.purchase-confirmed` 정산 대상 등록 (⑥) · `payment.payout-completed` · `payment.payout-failed` 지급 결과 반영 (⑦) |
-| 시간 작업 | 영업일 일정산 — Spring Batch `settlementJob`, 영업일 09:05~17:05 매시간 시도 · 하루 1회 (⑦) |
+| 시간 작업 | 영업일 일정산 — Spring Batch `settlementJob`, k3s CronJob 매일 10시 한 번 실행 · 영업일 아니면 건너뜀 · 12:30 결과 확인 (⑦) |
 
 ## 공통 · 팀
 
@@ -167,4 +167,4 @@ v2.0: 이벤트는 모두 Kafka로 갑니다. 토픽은 `kidly.{보내는 도메
 | 받는 이벤트 | `product.changed` 상품 복사본(더 늦게 발생한 것만) · `order-item.purchase-confirmed` 리뷰 작성 자격(주문상품마다 1건) · `member.withdrawn` 찜 삭제 · 리뷰 작성자 닉네임 지움(#663) |
 | 구독 그룹 · DLT | `kidly.community`, 실패는 1초 간격 3번 뒤 `{토픽}.community.dlt`. DLT는 `community.dead_letter`에 보관하고 관리자 API(`/api/v1/admin/community/dead-letters` 목록 · 상세 · 재처리, #741)로 다시 처리. 수신 스위치 `kidly.community.kafka.consumer.enabled`(기본 켬) |
 
-<sub>원본 `docs/planning/deliverables.md` @ `b680a78`</sub>
+<sub>원본 `docs/planning/deliverables.md` @ `b950e65`</sub>
