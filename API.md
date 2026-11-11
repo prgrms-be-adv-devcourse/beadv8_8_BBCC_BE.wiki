@@ -94,7 +94,7 @@
 
 | 메서드 | 경로 | 설명 | 권한 |
 |---|---|---|---|
-| GET | `/api/v1/products/{productId}` | 상품 상세(판매자 상호명 포함). 대표 이미지 `thumbnailUrl`(없으면 `null`)은 상품 목록의 대표 이미지와 같은 값이고, 상세 이미지 `imageUrls`와 따로 준다 | 🌐 |
+| GET | `/api/v1/products/{productId}` | 상품 상세(판매자 상호명 포함). 대표 이미지 `thumbnailUrl`(없으면 `null`)은 상품 목록의 대표 이미지와 같은 값이고, 상세 이미지 `imageUrls`와 따로 준다. 옵션 항목 `optionAttributes[].sizeRole`은 상품 유형에서 사이즈 역할로 연결한 항목만 `true`다 | 🌐 |
 | GET | `/api/v1/categories` | 카테고리 트리. 선택 파라미터 `gender`(`MALE` · `FEMALE`, 고른 자녀의 성별): `MALE`이면 여아에게만 보여 줄 카테고리(원피스 · 치마 등)와 그 아래 카테고리를 빼고, `FEMALE`이거나 없으면 모두 준다. 그 밖의 값은 400 | 🌐 |
 | GET | `/api/v1/categories/{categoryId}/attributes` | 상품 등록 때 입력할 항목(옵션 항목 · 정보 항목 · 필수 실측) | 🌐 |
 | POST | `/api/v1/seller/products` | 상품 등록(판매대기로 생김. 카테고리 · 정보 항목 · 옵션 · 가격 · 실측 · 이미지) | 🏪 |
@@ -383,4 +383,4 @@
 푸시로 보내는 알림은 회원이 사이트를 떠난 뒤 일어나는 일이다: 주문 확인(`ORDER_PAID`), 구매자가 하지 않은 주문 취소(`ORDER_CANCELLED` · `ORDER_ITEM_CANCELLED`), 배송 출발 · 완료(`DELIVERY_SHIPPED` · `DELIVERY_DELIVERED`), 판매자 새 주문(`SELLER_ORDER_PAID`). 제목 · 본문은 알림함 알림과 같고, 누르면 알림함 `linkPath`(없으면 사이트 첫 화면)를 연다. 자녀 계정에는 보내지 않는다.
 회원 한 명의 FID는 10개까지 두고(넘으면 마지막 등록이 오래된 것부터 지운다), 270일 동안 다시 등록되지 않은 FID와 FCM이 무효라고 답한 FID는 지운다(매일 04:10 KST). 탈퇴하면 그 회원의 FID를 모두 지운다.
 
-<sub>원본 `docs/api/README.md` @ `607e94f`</sub>
+<sub>원본 `docs/api/README.md` @ `2ba4885`</sub>
