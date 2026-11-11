@@ -75,4 +75,4 @@ v2.0 · 2026-11-02 · develop `ef9028c5` 기준
 | K30 | 리뷰 작성 자격의 칸 | `review_eligibility`에 order_id · option_id를 둠 | 쓰지 않으면 뺄지 | 커뮤니티 |
 | K31 | 자녀 계정 연동 | 조르기는 부모 계정 기준으로 동작 | 회원이 자녀 계정 · 보호자 · 자녀 프로필 매핑을 헤더 · 이벤트 · API 중 무엇으로 줄지 (주문이 맞춤) | 회원 · Gateway · 주문 |
 
-<sub>원본 `docs/planning/README.md` @ `dce8514`</sub>
+<sub>원본 `docs/planning/README.md` @ `fa35c06`</sub>
