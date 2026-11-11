@@ -21,4 +21,4 @@
 | 중복 처리 | 업무 상태 검사, UNIQUE 제약, `occurredAt` 비교, 처리 기록 표 중 선택 | |
 | 빈 List | 옛 메시지에 없는 List는 빈 목록으로 다룹니다 | |
 
-<sub>원본 `docs/kafka/domain-autonomy.md` @ `58b27ad`</sub>
+<sub>원본 `docs/kafka/domain-autonomy.md` @ `d8ea125`</sub>

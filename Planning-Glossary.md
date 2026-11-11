@@ -22,7 +22,7 @@
 | 상품 유형 | `ProductType` | 상품 등록 입력 양식 (의류 · 모자 · 양말). 말단 카테고리마다 하나 |
 | 항목 | `Attribute` | 상품 유형이 쓰는 입력 칸. 옵션 항목(색상 · 사이즈)과 정보 항목(주요소재 · 혼용률) |
 | 항목 값 | `AttributeValue` | 항목에서 고르는 값 (예: 네이비, 110) |
-| 묶음 · 말단 카테고리 | `Category` | 묶음 카테고리(의류 · 잡화) 아래 말단 카테고리(상의 · 하의 등). 상품은 말단에만 등록 |
+| 묶음 · 말단 카테고리 | `Category` | 묶음 카테고리(의류 · 잡화) 아래 말단 카테고리(상의 · 바지 등). 상품은 말단에만 등록. 카테고리마다 보일 성별(`ALL` · `GIRL`)을 두어, 남아 자녀를 고르면 `GIRL` 카테고리(원피스 · 치마)를 보여 주지 않는다 |
 | 사이즈 역할 | `SIZE` | 사이즈 항목. 권장 키 · 실측을 사이즈 값마다 받음 |
 | 사이즈 무관 | `sizeFree` | 사이즈 구분이 없는 상품 (추천은 SIZE_FREE 안내) |
 | 옵션 이름 | `optionName` | 옵션 항목 값을 이은 이름 (예: 색상: 네이비 / 사이즈: 110) |
@@ -74,4 +74,4 @@
 | 검사 상태 | moderationStatus | PENDING(검사 대기 · 공개) · PASSED(통과 · 공개) · HIDDEN(검사에서 숨김, 관리자 판단 대기) · CONFIRMED_HIDDEN(관리자 숨김 확정) · RESTORED(관리자 다시 공개) |
 | 노출 | visibility | 리뷰 목록 항목의 PUBLIC(공개) · UNDER_REVIEW(숨겨짐: 검사 숨김 · 숨김 확정, 작성자의 내 리뷰에만 보임) |
 
-<sub>원본 `docs/planning/glossary.md` @ `58b27ad`</sub>
+<sub>원본 `docs/planning/glossary.md` @ `d8ea125`</sub>
