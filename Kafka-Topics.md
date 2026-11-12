@@ -65,4 +65,4 @@
 - 수신 도메인 `notification`은 `product.changed`로 상품 이름 복사본에 판매 상태와 재고 있는 옵션을 저장하고, 복사본보다 늦은 변경에서 판매 중이던 상품을 관리자가 중지하면 판매자에게 메일 · 알림함을, 재고가 있던 옵션이 새로 품절되면 알림함만 남긴다. 처음 받은 상품은 알리지 않는다.
 - `member.withdrawn` (`MemberWithdrawnEvent`): `memberId`. 수신 도메인 `notification`은 그 회원의 알림함 알림 · 이메일 복사본 · 푸시 FID를 지우고, 이메일 발송 기록은 상태 · 시각 · 유형만 남기고 받는 주소를 비운다. 아직 보내지 않은 메일은 보내지 않는다. 같은 메시지를 다시 받아도 결과가 같다.
 
-<sub>원본 `docs/kafka/topics.md` @ `434c6ca`</sub>
+<sub>원본 `docs/kafka/topics.md` @ `b2a25c1`</sub>
