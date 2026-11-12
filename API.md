@@ -67,6 +67,7 @@
 | PATCH | `/api/v1/children/{childId}` | 자녀 수정(전체 값) | 🔒 |
 | DELETE | `/api/v1/children/{childId}` | 자녀 삭제(논리 삭제) | 🔒 |
 | GET | `/api/v1/children/{childId}/growth-records` | 성장 이력 조회 | 🔒 |
+| DELETE | `/api/v1/children/{childId}/growth-records/{recordId}` | 잘못 입력한 성장 이력 삭제. 가장 최근 이력을 지우면 키 · 체형이 바로 앞 이력 값으로 돌아간다. 이력이 하나뿐이면 409 | 🔒 |
 | GET | `/api/v1/child/profile` | 자녀 계정이 자기 프로필 조회 | 🔒 |
 | GET | `/api/v1/child/onboarding` | 첫 로그인 안내 확인 여부 조회 (`noticeConfirmed`) | 🔒 |
 | POST | `/api/v1/child/onboarding/notice` | 첫 로그인 안내 확인 (204) | 🔒 |
@@ -389,4 +390,4 @@
 푸시로 보내는 알림은 회원이 사이트를 떠난 뒤 일어나는 일이다: 주문 확인(`ORDER_PAID`), 구매자가 하지 않은 주문 취소(`ORDER_CANCELLED` · `ORDER_ITEM_CANCELLED`), 배송 출발 · 완료(`DELIVERY_SHIPPED` · `DELIVERY_DELIVERED`), 판매자 새 주문(`SELLER_ORDER_PAID`). 제목 · 본문은 알림함 알림과 같고, 누르면 알림함 `linkPath`(없으면 사이트 첫 화면)를 연다. 자녀 계정에는 보내지 않는다.
 회원 한 명의 FID는 10개까지 두고(넘으면 마지막 등록이 오래된 것부터 지운다), 270일 동안 다시 등록되지 않은 FID와 FCM이 무효라고 답한 FID는 지운다(매일 04:10 KST). 탈퇴하면 그 회원의 FID를 모두 지운다.
 
-<sub>원본 `docs/api/README.md` @ `927075f`</sub>
+<sub>원본 `docs/api/README.md` @ `434c6ca`</sub>
