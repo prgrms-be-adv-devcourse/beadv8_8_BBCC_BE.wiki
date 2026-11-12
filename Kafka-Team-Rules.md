@@ -34,4 +34,4 @@
 | 전송 실패 로그 | 앱은 Boot 기본 `KafkaTemplate`의 전송 실패를 토픽 · 키 · `eventType` · `eventId`와 예외로 남기고 본문은 남기지 않습니다(앱 설정). 받는 쪽 DLT 전송기처럼 Boot 기본 템플릿을 쓰는 곳은 따로 할 일이 없습니다 |
 | 직접 만든 템플릿 | `new KafkaTemplate<>(...)`으로 만든 템플릿에는 앱 설정이 붙지 않고, 기본 실패 로그가 키와 본문을 그대로 남깁니다. 만들 때 `setProducerListener(new ProducerListener<>() {})`로 기본 실패 로그를 끄고, 실패는 자기 코드에서 `eventType` · `eventId` · 키로 남깁니다 |
 
-<sub>원본 `docs/kafka/team-rules.md` @ `e6abb46`</sub>
+<sub>원본 `docs/kafka/team-rules.md` @ `b538d65`</sub>
