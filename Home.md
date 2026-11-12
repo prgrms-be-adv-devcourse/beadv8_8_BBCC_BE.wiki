@@ -14,4 +14,4 @@
 
 원본은 레포의 `docs/` · 수정은 PR로 · [문서 고치는 법](Writing)
 
-<sub>원본 `docs/README.md` @ `613dcf0`</sub>
+<sub>원본 `docs/README.md` @ `28a8f0f`</sub>
