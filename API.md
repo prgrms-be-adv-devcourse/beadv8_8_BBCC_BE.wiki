@@ -33,6 +33,7 @@
 | GET | `/api/v1/admin/auth-dead-letters/{id}` | DLT 메시지 상세 | 🛠 |
 | POST | `/api/v1/admin/auth-dead-letters/{id}/reprocess` | DLT 메시지 재처리 | 🛠 |
 | POST | `/api/v1/dev/tokens` | 개발용 토큰 발급(local · test · dev 프로필에서만) | 🌐 |
+| POST | `/api/v1/dev/members` | 더미 회원 가입(`key` · `nickname`, 같은 `key`면 기존 회원을 200으로, 이메일 없음). local · test · dev 프로필에서만 | 🌐 |
 
 ## 회원
 
@@ -59,6 +60,7 @@
 |---|---|---|---|
 | POST | `/api/v1/guardian-verification` | 본인인증 거래번호 `identityVerificationId`로 인증, 201과 Location | 🔒 |
 | GET | `/api/v1/guardian-verification` | 인증 여부 `verified`와 인증 시각 `verifiedAt` 조회(미인증이면 `false`, `null`) | 🔒 |
+| POST | `/api/v1/dev/guardian-verifications` | 포트원 없이 내 보호자 본인인증 기록 만들기(이미 있으면 그대로 200). local · test · dev 프로필에서만 | 🔒 |
 | POST | `/api/v1/children` | 자녀 등록(만 14세 미만, 필수 동의 `requiredConsent` · 선택 동의 `optionalConsent`, 본인인증 전 403) | 🔒 |
 | GET | `/api/v1/children` | 내 자녀 목록 | 🔒 |
 | GET | `/api/v1/children/{childId}` | 자녀 상세 | 🔒 |
@@ -384,4 +386,4 @@
 푸시로 보내는 알림은 회원이 사이트를 떠난 뒤 일어나는 일이다: 주문 확인(`ORDER_PAID`), 구매자가 하지 않은 주문 취소(`ORDER_CANCELLED` · `ORDER_ITEM_CANCELLED`), 배송 출발 · 완료(`DELIVERY_SHIPPED` · `DELIVERY_DELIVERED`), 판매자 새 주문(`SELLER_ORDER_PAID`). 제목 · 본문은 알림함 알림과 같고, 누르면 알림함 `linkPath`(없으면 사이트 첫 화면)를 연다. 자녀 계정에는 보내지 않는다.
 회원 한 명의 FID는 10개까지 두고(넘으면 마지막 등록이 오래된 것부터 지운다), 270일 동안 다시 등록되지 않은 FID와 FCM이 무효라고 답한 FID는 지운다(매일 04:10 KST). 탈퇴하면 그 회원의 FID를 모두 지운다.
 
-<sub>원본 `docs/api/README.md` @ `927b13b`</sub>
+<sub>원본 `docs/api/README.md` @ `6178947`</sub>
