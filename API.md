@@ -418,4 +418,4 @@
 - `INVALID_CATEGORY`(400), `DOCUMENT_NOT_FOUND`(404)
 - `AI_UNAVAILABLE`(503): OpenAI 키가 없거나 호출이 실패 · 시간 초과했다. 문서 저장 · 수정은 반영되지 않는다
 
-<sub>원본 `docs/api/README.md` @ `4f3ab8b`</sub>
+<sub>원본 `docs/api/README.md` @ `400082c`</sub>

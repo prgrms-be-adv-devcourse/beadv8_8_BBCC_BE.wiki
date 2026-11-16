@@ -127,6 +127,7 @@
 | 주문 | 배송지 | (이벤트 아님) 주문 요청에 담겨 옴 | 화면이 회원 배송지 목록에서 골라 주문 요청에 넣음 — 연락처 · 주소는 이벤트로 보내지 않음 |
 | 상품 · 주문 | 판매자 정보 (상호명 · 판매자 상태) | `seller.changed` | 상호명 표시 (장바구니 · 주문 상세 · 목록 · 상품 상세, 지금 상호명을 따라감) |
 | 추천 | 판매자 정보 (상호명 · 판매자 상태) | `seller.changed` | 자녀 맞춤 목록의 상호명 표시 |
+| 추천 | 성장 기록 (키 · 체형 · 기록 시각) | `child.growth-recorded` · `child.growth-record-deleted` | 성장 속도 계산 · 사이즈 추천 |
 | 회원 | 판매자 상태 | `seller.changed` | 토큰을 발급할 때 SELLER 역할 계산 |
 | 판매자 | 신청자 닉네임 | `member.changed` | 판매자 신청 목록의 신청자 이름 |
 | 회원 · 자녀 프로필 | (복사본 없음) | `member.withdrawn` | 탈퇴한 회원의 배송지 · 자녀 프로필 삭제 |
@@ -147,4 +148,4 @@
 - **테스트**: `test` 하위 패키지는 `src`의 도메인 단위를 따름 (안쪽 구조는 자유) · PR에는 담당 도메인의 단위 테스트와 기능 테스트를 반드시 포함 · 테스트 작성과 검수는 나눠서 · 테스트 데이터는 7.1 기준
 - **Git**: PR 전에 `develop` 최신 변경을 pull해 반영 · `main` 직접 push 금지 · `develop` 직접 push는 잠금 전까지 PO만 (10/12 논의 후 잠금)
 
-<sub>원본 `docs/planning/dev-rules.md` @ `4f3ab8b`</sub>
+<sub>원본 `docs/planning/dev-rules.md` @ `400082c`</sub>
