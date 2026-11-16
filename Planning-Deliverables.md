@@ -131,7 +131,7 @@ v2.0: 이벤트는 모두 Kafka로 갑니다. 토픽은 `kidly.{보내는 도메
 
 | 단계 | API | 설명 |
 |---|---|---|
-| 운영 | `/actuator/health` · `/actuator/prometheus` | 상태 확인 · 메트릭 수집 (밖에서는 Nginx가 막음) |
+| 운영 | `/actuator/health` · `/actuator/prometheus` | 상태 확인 · 메트릭 수집 (밖에서는 Gateway가 막음, management 포트) |
 | 최종 | `apps/gateway` | 서비스 API가 아님. 경로별 라우팅 · 토큰 검증 · 역할 검사 · CORS · 보안 응답 헤더, 정규화되지 않은 경로는 400 |
 
 ## 커뮤니티 · L2J92
@@ -171,4 +171,4 @@ v2.0: 이벤트는 모두 Kafka로 갑니다. 토픽은 `kidly.{보내는 도메
 | 받는 이벤트 | `product.changed` 상품 복사본(더 늦게 발생한 것만) · `order-item.purchase-confirmed` 리뷰 작성 자격(주문상품마다 1건) · `member.withdrawn` 찜 삭제 · 리뷰 작성자 닉네임 지움(#663) |
 | 구독 그룹 · DLT | `kidly.community`, 실패는 1초 간격 3번 뒤 `{토픽}.community.dlt`. DLT는 `community.dead_letter`에 보관하고 관리자 API(`/api/v1/admin/community/dead-letters` 목록 · 상세 · 재처리, #741)로 다시 처리. 수신 스위치 `kidly.community.kafka.consumer.enabled`(기본 켬) |
 
-<sub>원본 `docs/planning/deliverables.md` @ `4953562`</sub>
+<sub>원본 `docs/planning/deliverables.md` @ `a97e434`</sub>
