@@ -374,4 +374,4 @@ v2.0: 정산 담당 보강본으로 바꿨습니다. 월 정산 → **영업일 
 - **운영** 처음 배포한 뒤 환경마다 한 번 상품 전체 재발행(`POST /api/v1/admin/products/changed-events`, 상품 기능)으로 복사본을 채운다(주문 · 추천 · 검색도 같은 이벤트를 다시 받으므로 팀에 알림). 배포 전에 구매확정된 주문상품은 작성 자격이 없어, 시연은 배포 뒤 구매확정한 주문으로 한다.
 - **추가 예정** 리뷰 댓글(판매자 답글 포함) · `review.created` · 상품 문의 · 좋아요 · 공지 · FAQ · 챗봇(별도 모듈 검토) 순서.
 
-<sub>원본 `docs/planning/phase-cards.md` @ `6d81930`</sub>
+<sub>원본 `docs/planning/phase-cards.md` @ `a450270`</sub>
