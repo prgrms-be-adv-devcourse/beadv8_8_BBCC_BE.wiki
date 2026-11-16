@@ -18,4 +18,4 @@ npm ci
 npm run dev
 ```
 
-<sub>원본 `docs/writing.md` @ `d106c5a`</sub>
+<sub>원본 `docs/writing.md` @ `cacc3d6`</sub>
