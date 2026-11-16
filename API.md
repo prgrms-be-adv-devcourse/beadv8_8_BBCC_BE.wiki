@@ -302,6 +302,8 @@
 | DELETE | `/api/v1/admin/payments/refund-retries/{retryId}` | 시스템 밖에서 처리했다고 닫음(실패한 환불 기록은 남음) | 🛠 |
 | GET | `/api/v1/admin/wallets` | 지갑 목록(`frozen` · `hasBalance`로 거름) | 🛠 |
 | POST | `/api/v1/admin/wallets/{walletId}/return-balance` | 동결 지갑의 잔액을 환급했다고 기록하고 0으로 만듦(송금은 하지 않음) | 🛠 |
+| GET | `/api/v1/admin/wallets/charges/stuck` | 충전 정리 기준 시간(기본 5분)보다 오래 승인 중인 충전, 오래된 순(토스 승인 금액이 다르거나 부분 취소돼 스케줄러가 끝내지 못한 충전) | 🛠 |
+| POST | `/api/v1/admin/wallets/charges/{chargeId}/fail` | 토스에서 돈을 정리한 멈춘 충전을 실패(`ADMIN_CLOSED`)로 끝냄(예치금은 그대로). 토스가 충전 금액대로 승인했거나 멈춘 충전이 아니면 409, 토스 결과를 모르면 503 | 🛠 |
 
 ## 정산
 
@@ -425,4 +427,4 @@
 - `AI_TIMEOUT`(503): 질문 하나가 시간 상한(`kidly.chatbot.answer.time-budget`, 기본 40초, Gateway 응답 제한 55초보다 짧다)을 넘었다. 넘는 즉시 답하고, 이미 보낸 OpenAI 호출 하나만 끝낸 뒤 그 질문의 남은 호출(도구 · 답 만들기)은 하지 않는다(#1388)
 - `AI_DAILY_LIMIT_REACHED`(503): 서비스 전체 하루(한국 시간) 질문 수 상한(`kidly.chatbot.quota.daily-questions`, 기본 2,000)에 닿았다. OpenAI를 부르지 않는다. 질문은 임베딩 · 답 만들기 전에 세고, 실패한 질문도 센다(챗봇 DB `question_usage`, #1388)
 
-<sub>원본 `docs/api/README.md` @ `4a11085`</sub>
+<sub>원본 `docs/api/README.md` @ `4953562`</sub>
