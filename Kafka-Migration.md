@@ -47,4 +47,4 @@
 - 떼어 낸 서비스의 Kafka 접속 방법을 인프라 담당과 정합니다. 브로커는 t3.medium k3s(`deploy/kafka`)에 있고, 서버에서는 VPC 안의 `KAFKA_BOOTSTRAP_SERVERS`(medium 사설 IP:NodePort)로 접속합니다.
 - 토픽, 키, 메시지 모양, 그룹 이름은 바꾸지 않습니다.
 
-<sub>원본 `docs/kafka/migration.md` @ `cdaf91a`</sub>
+<sub>원본 `docs/kafka/migration.md` @ `b3e4ede`</sub>
