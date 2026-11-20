@@ -36,6 +36,7 @@
 | GET | `/api/v1/admin/auth-dead-letters` | DLT에 남은 메시지 목록(기본 OPEN) | 🛠 |
 | GET | `/api/v1/admin/auth-dead-letters/{id}` | DLT 메시지 상세 | 🛠 |
 | POST | `/api/v1/admin/auth-dead-letters/{id}/reprocess` | DLT 메시지 재처리 | 🛠 |
+| POST | `/api/v1/admin/children/accounts/changed-events` | 남아 있는 자녀 계정마다 `child-account.changed`(`deleted=false`)를 다시 보냄(Kafka 보관 기간이 지난 계정을 추천 · 주문 · 알림 자녀 계정 복사본에 채우기). 지운 계정은 남지 않아 보내지 않는다. 응답 `publishedCount` | 🛠 |
 | POST | `/api/v1/dev/tokens` | 개발용 토큰 발급(local · test · dev 프로필에서만) | 🌐 |
 | POST | `/api/v1/dev/members` | 더미 회원 가입(`key` · `nickname`, 같은 `key`면 기존 회원을 200으로, 이메일 없음). local · test · dev 프로필에서만 | 🌐 |
 
@@ -443,4 +444,4 @@
 - `AI_TIMEOUT`(503): 질문 하나가 시간 상한(`kidly.chatbot.answer.time-budget`, 기본 40초, Gateway 응답 제한 55초보다 짧다)을 넘었다. 넘는 즉시 답하고, 이미 보낸 OpenAI 호출 하나만 끝낸 뒤 그 질문의 남은 호출(도구 · 답 만들기)은 하지 않는다(#1388)
 - `AI_DAILY_LIMIT_REACHED`(503): 서비스 전체 하루(한국 시간) 질문 수 상한(`kidly.chatbot.quota.daily-questions`, 기본 2,000)에 닿았다. OpenAI를 부르지 않는다. 질문은 임베딩 · 답 만들기 전에 세고, 실패한 질문도 센다(챗봇 DB `question_usage`, #1388)
 
-<sub>원본 `docs/api/README.md` @ `8b5f987`</sub>
+<sub>원본 `docs/api/README.md` @ `9ae0de7`</sub>
