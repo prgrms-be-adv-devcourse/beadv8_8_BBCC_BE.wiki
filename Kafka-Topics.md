@@ -10,7 +10,7 @@
 | | `child.growth-recorded` | 자녀 ID | | recommend |
 | | `child.growth-record-deleted` | 자녀 ID | | recommend |
 | `kidly.auth.events` | `auth.tokens-revoked` | 토큰 주체 ID | auth | gateway |
-| | `child-account.changed` | 자녀 계정 ID | | childprofile, notification, order, community(#1377: `deleted` true만 — 그 자녀 계정의 찜을 지우고 그 계정의 찜 요청을 막음) |
+| | `child-account.changed` | 자녀 계정 ID | | childprofile, notification, order, community(#1377: `deleted` true만 — 그 자녀 계정의 찜을 지우고 그 계정의 찜 요청을 막음), recommend(자녀 토큰으로 부른 추천을 그 계정의 자녀 프로필로 계산) |
 | `kidly.product.events` | `product.changed`(data에 관리자 판매 중지 `stoppedByAdmin`, 판매 시작 시각 `saleStartedAt`, 카테고리 경로마다 보일 성별 `visibleGender`) | 상품 ID | product | community, notification, order, recommend, search |
 | | `stock.deducted` · `stock.deduction-failed` | 주문 ID | | order |
 | `kidly.order.events` | `order.created` | 주문 ID | order | product |
@@ -71,4 +71,4 @@
 - 수신 도메인 `notification`은 `product.changed`로 상품 이름 복사본에 판매 상태와 재고 있는 옵션을 저장하고, 복사본보다 늦은 변경에서 판매 중이던 상품을 관리자가 중지하면 판매자에게 메일 · 알림함을, 재고가 있던 옵션이 새로 품절되면 알림함만 남긴다. 처음 받은 상품은 알리지 않는다.
 - `member.withdrawn` (`MemberWithdrawnEvent`): `memberId`. 수신 도메인 `notification`은 그 회원의 알림함 알림 · 이메일 복사본 · 푸시 FID를 지우고, 이메일 발송 기록은 상태 · 시각 · 유형만 남기고 받는 주소를 비운다. 아직 보내지 않은 메일은 보내지 않는다. 같은 메시지를 다시 받아도 결과가 같다.
 
-<sub>원본 `docs/kafka/topics.md` @ `3c38148`</sub>
+<sub>원본 `docs/kafka/topics.md` @ `8b5f987`</sub>
